@@ -31,6 +31,11 @@ class Settings(BaseSettings):
     stripe_price_starter: str = ""
     stripe_price_pro: str = ""
 
+    # ── Context.dev (server-side only; read from CONTEXT_DEV_API_KEY) ──
+    context_dev_api_key: str = ""
+    context_dev_max_retries: int = 2
+    context_dev_timeout_seconds: float = 60.0
+
     # ── Frontend ──
     frontend_url: str = "http://localhost:5173"
 
