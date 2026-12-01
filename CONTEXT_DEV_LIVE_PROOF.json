@@ -1,0 +1,28 @@
+{
+  "proof": "context.dev live integration",
+  "recorded": "2026-12-01",
+  "classification": "OBSERVED",
+  "path": "app.services.context_dev.capture_page -> POST https://api.context.dev/v1/web/scrape (SDK context-dev 2.50.0)",
+  "credential": {
+    "storage": "cloud-session network secret for api.context.dev (proxy-injected); value never present in code, env files, logs or this file",
+    "process_env": "CONTEXT_DEV_API_KEY=proxy-injected (placeholder overwritten by the proxy)",
+    "rotation": "UNKNOWN - the agent cannot see the saved value; owner must confirm it is a newly rotated key and that the exposed key is revoked"
+  },
+  "request": { "url": "https://example.com", "formats": { "markdown": true }, "fresh": false, "calls": 1 },
+  "response": {
+    "request_id": "66aad578-777d-457c-81c1-1831c2f27d96",
+    "url": "https://example.com",
+    "title": "Example Domain",
+    "kind": "captured_markdown",
+    "source": "context.dev",
+    "cache_status": "hit",
+    "cache_age_ms": 238327130,
+    "markdown_chars": 958
+  },
+  "not_proven": [
+    "a fresh (maxAgeMs=0) fetch - this response was served from Context.dev cache",
+    "POST /web/search live call",
+    "production Cloud Run Secret Manager provisioning (context-dev-api-key)",
+    "authenticated end-to-end call through /api/v1/interweb/capture with a real JWT"
+  ]
+}
