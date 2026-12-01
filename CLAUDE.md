@@ -2,7 +2,9 @@
 
 ## Context.dev (Wepwawet / Interweb web capture)
 
-- **Env var:** `CONTEXT_DEV_API_KEY` — a server-only secret. Locally it goes in `.env` (gitignored). In Cloud Run it is mounted from Secret Manager (`context-dev-api-key`, see `.env.example`). Never send it to UAE or any browser bundle. Rotate keys at https://www.context.dev/dashboard/api-keys.
+- **Env var:** `CONTEXT_DEV_API_KEY` — a server-only secret. In Cloud Run it is mounted from Secret Manager (`context-dev-api-key`, see `.env.example`). Locally, use a gitignored `.env`. Never send it to UAE or any browser bundle, and never write a key value into source, logs, screenshots, commits or docs.
+- **Credential status (2026-12-01):** the first key was exposed in a chat transcript and is treated as **compromised**. It was removed from the local env and appears in no commit. Rotate it at https://www.context.dev/dashboard/api-keys and provision only the new key. Until then the routes correctly report `unavailable`.
+- **Cloud sessions:** a key saved through the session's credential form is injected by the network proxy for `api.context.dev`. In that case the SDK can be given a placeholder `CONTEXT_DEV_API_KEY`, and the proxy supplies the real header.
   Optional: `CONTEXT_DEV_MAX_RETRIES` (default 2), `CONTEXT_DEV_TIMEOUT_SECONDS` (default 60).
 - **SDK:** `context-dev` on PyPI (`from context.dev import AsyncContextDev`).
 - **Wrapper module:** `app/services/context_dev.py` is the only place that builds a Context.dev client. Add new endpoints there and nowhere else.
