@@ -29,7 +29,7 @@
   "not_proven": [
     "a fresh (maxAgeMs=0) fetch - this response was served from Context.dev cache",
     "POST /web/search live call",
-    "production Cloud Run Secret Manager provisioning (context-dev-api-key)",
+    "production secret provisioning on the actual deployment target (owner stated 2026-12-02: not Cloud Run; target unconfirmed)",
     "authenticated end-to-end call through /api/v1/interweb/capture with a real JWT"
   ]
 }
